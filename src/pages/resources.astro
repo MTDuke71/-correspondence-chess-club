@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Resources" description="Club rules, player guides, and links to the correspondence chess world.">
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">Player resources</span>
+      <h1>Everything you need to play well.</h1>
+      <p class="lede">
+        Short guides for new players, our club rules, and links to the bodies that
+        govern correspondence chess worldwide.
+      </p>
+    </div>
+  </section>
+
+  <section class="container res">
+    <nav class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ul>
+        <li><a href="#new-players">For new players</a></li>
+        <li><a href="#rules">Club rules</a></li>
+        <li><a href="#engines">Engines &amp; opening books</a></li>
+        <li><a href="#tools">Tools we recommend</a></li>
+        <li><a href="#links">Governing bodies</a></li>
+      </ul>
+    </nav>
+
+    <article class="prose">
+      <section id="new-players">
+        <h2>For new players</h2>
+        <p>
+          If you've never played correspondence chess before, start here. The short version:
+          you have days to make each move, you can use a real board to analyze, and you send
+          your move through our platform (or by email, or by post — your choice).
+        </p>
+        <h3>A typical game, start to finish</h3>
+        <ol>
+          <li>You're paired with an opponent and notified by email.</li>
+          <li>Whoever plays White makes the first move.</li>
+          <li>Each player has <strong>three days per move</strong> by default. Unused time carries over up to a reserve.</li>
+          <li>The game ends by checkmate, stalemate, resignation, or agreed draw.</li>
+          <li>We encourage a short post-game message — even just "good game."</li>
+        </ol>
+      </section>
+
+      <section id="rules">
+        <h2>Club rules</h2>
+        <h3>Fair play</h3>
+        <ul>
+          <li>Be courteous in all communication with opponents.</li>
+          <li>Respect the time control. Life happens — if you need a vacation period, <a href="/contact">let us know</a>.</li>
+          <li>If you can't finish a tournament, withdraw formally rather than silently timing out.</li>
+        </ul>
+        <h3>Analysis</h3>
+        <ul>
+          <li>Physical boards, personal notes, and written references are permitted.</li>
+          <li>Databases of historical games are permitted.</li>
+          <li>See the engine policy below.</li>
+        </ul>
+      </section>
+
+      <section id="engines">
+        <h2>Engines &amp; opening books</h2>
+        <p>
+          Correspondence clubs take different positions on engine use. Our default events
+          are <strong>engine-free</strong>: you may not consult a chess engine at any point
+          during a game. We also run occasional <em>open</em> events where engine use is
+          permitted by mutual consent. The rules for each tournament are stated clearly on
+          its page.
+        </p>
+        <blockquote>
+          When in doubt, don't. A clean win is worth more than an assisted one, and the
+          point of correspondence chess is the thinking, not the move.
+        </blockquote>
+      </section>
+
+      <section id="tools">
+        <h2>Tools we recommend</h2>
+        <ul>
+          <li><strong>A real board.</strong> Being able to push wood around changes how you see a position.</li>
+          <li><strong>A notebook.</strong> Write out your candidate moves, your reasoning, and what you expect from your opponent.</li>
+          <li><strong>A database viewer.</strong> <a href="https://lichess.org/study" rel="noopener" target="_blank">Lichess Studies</a> is free and excellent for annotating variations.</li>
+          <li><strong>An opening reference.</strong> One book or one online database — more than that tends to scatter your study.</li>
+        </ul>
+      </section>
+
+      <section id="links">
+        <h2>Governing bodies &amp; further reading</h2>
+        <ul>
+          <li><a href="https://www.iccf.com/" rel="noopener" target="_blank">International Correspondence Chess Federation (ICCF)</a></li>
+          <li><a href="https://new.uschess.org/" rel="noopener" target="_blank">US Chess Federation</a></li>
+          <li><a href="https://lichess.org/" rel="noopener" target="_blank">Lichess</a> — for studies and analysis</li>
+          <li><a href="https://www.chess.com/" rel="noopener" target="_blank">Chess.com</a> — also hosts "daily" (correspondence) games</li>
+        </ul>
+      </section>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .page-header {
+    padding: 4rem 0 2rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+  }
+
+  .res {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    padding-top: 3.5rem;
+    padding-bottom: 4rem;
+    align-items: start;
+  }
+
+  .toc {
+    position: sticky;
+    top: 96px;
+  }
+  .toc h4 {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 0 0 0.75rem;
+  }
+  .toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 2px solid var(--color-border);
+  }
+  .toc li { margin: 0; }
+  .toc a {
+    display: block;
+    padding: 0.4rem 0.85rem;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    border-left: 2px solid transparent;
+    margin-left: -2px;
+  }
+  .toc a:hover {
+    color: var(--color-accent);
+    border-left-color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .prose section { scroll-margin-top: 90px; }
+  .prose section + section { margin-top: 2.5rem; }
+
+  @media (max-width: 820px) {
+    .res { grid-template-columns: 1fr; }
+    .toc { position: static; }
+  }
+</style>

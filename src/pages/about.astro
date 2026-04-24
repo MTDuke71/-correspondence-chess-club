@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="About" description="About the Correspondence Chess Club — our history, mission, and the people behind it.">
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">About the club</span>
+      <h1>A quiet corner of the chess world.</h1>
+      <p class="lede">
+        We are players who believe the best move isn't always the first one you see.
+        The Correspondence Chess Club exists to give that kind of chess a friendly
+        place to live online.
+      </p>
+    </div>
+  </section>
+
+  <section class="container two-col">
+    <article class="prose">
+      <h2>What is correspondence chess?</h2>
+      <p>
+        Correspondence chess is chess played with long time controls — typically several
+        days per move. Historically it was played by postal mail; today, most games move
+        across the internet, but the spirit is unchanged: you think as long as you need to,
+        and then you send your move.
+      </p>
+      <p>
+        Because you have time, you're allowed to use a physical board, take notes, and
+        consult opening references (club rules on engine use are below). The result is a
+        game that rewards preparation and planning — and often produces the cleanest,
+        most instructive games of your chess life.
+      </p>
+
+      <h2>Our history</h2>
+      <p>
+        The club began as a small group of friends trading moves over email, and has
+        grown into an international community of casual and competitive players. We've
+        run ladder tournaments, themed events, and team matches against other
+        correspondence clubs.
+      </p>
+
+      <h2>What we stand for</h2>
+      <ul>
+        <li><strong>Welcome to newcomers.</strong> If this is your first tournament ever, start with us.</li>
+        <li><strong>Thoughtful play.</strong> We celebrate the deep game — long analysis, annotated results, and post-game conversations.</li>
+        <li><strong>Fair competition.</strong> Clear rules on engine and book use, transparently enforced.</li>
+        <li><strong>A human pace.</strong> No clocks ticking down to zero. Play when life allows.</li>
+      </ul>
+
+      <h2>Who's behind the site?</h2>
+      <p>
+        The club is run by a small group of volunteer organizers. We handle pairings,
+        moderate the forum, and keep the lights on. If you'd like to help out — organizing
+        tournaments, writing for the site, mentoring new players — <a href="/contact">get in touch</a>.
+      </p>
+    </article>
+
+    <aside class="sidecard">
+      <h3>At a glance</h3>
+      <dl>
+        <dt>Founded</dt><dd>2016</dd>
+        <dt>Members</dt><dd>A few hundred, worldwide</dd>
+        <dt>Typical time control</dt><dd>3 days per move</dd>
+        <dt>Cost to join</dt><dd>Free</dd>
+        <dt>Platforms</dt><dd>Web, email, or post</dd>
+      </dl>
+      <a class="btn btn--primary" href="/join">Join the club</a>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .page-header {
+    padding: 4rem 0 2rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+    padding-top: 3.5rem;
+    padding-bottom: 4rem;
+    align-items: start;
+  }
+
+  .sidecard {
+    position: sticky;
+    top: 96px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .sidecard h3 {
+    margin-top: 0;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+  }
+  .sidecard dl {
+    margin: 0 0 1.5rem;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 1rem;
+    row-gap: 0.55rem;
+    font-size: 0.95rem;
+  }
+  .sidecard dt { color: var(--color-muted); }
+  .sidecard dd { margin: 0; color: var(--color-text); }
+  .sidecard .btn { width: 100%; }
+
+  @media (max-width: 820px) {
+    .two-col { grid-template-columns: 1fr; }
+    .sidecard { position: static; }
+  }
+</style>

@@ -1,0 +1,227 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Correspondence Chess Club">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">Play chess, thoughtfully</span>
+        <h1>Chess without the clock.</h1>
+        <p class="lede">
+          Correspondence chess is chess played over days, not minutes. Take the time
+          to study the position, analyze quietly, and make the move you actually mean.
+          Our club welcomes players of every level.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="/join">Join the club</a>
+          <a class="btn btn--ghost" href="/about">How it works</a>
+        </div>
+        <ul class="hero__meta">
+          <li><strong>Free</strong> to join</li>
+          <li><strong>All levels</strong> welcome</li>
+          <li><strong>Play online</strong> or by email</li>
+        </ul>
+      </div>
+
+      <div class="hero__board" aria-hidden="true">
+        <div class="board">
+          {Array.from({ length: 64 }).map((_, i) => {
+            const row = Math.floor(i / 8);
+            const col = i % 8;
+            const dark = (row + col) % 2 === 1;
+            return <div class={`board__sq ${dark ? 'is-dark' : 'is-light'}`}></div>;
+          })}
+        </div>
+        <svg class="hero__knight" viewBox="0 0 64 64" aria-hidden="true">
+          <path fill="#1a1f1c" d="M22 8c-2 3-3 6-3 8 0 1.2.4 2.2 1 3l-4 3.6c-1 .8-1 2.4 0 3.2l1 .8V38c0 .8.6 1.4 1.4 1.4h27.2c.8 0 1.4-.6 1.4-1.4v-3.6c0-6.8-3-12-7-15.8-2.4-2.2-4.8-3.8-6.6-5 .2-.6.4-1.2.4-2 0-1.8-1.4-3.2-3-3.8.4-.6.6-1.4.6-2 0-1.2-.8-2.2-2-2.4zM27 12.4c-.2.6-.6 1.2-1 1.8-1 1.4-.8 3.2.4 4.4l.8.6c-1.6 1.2-3.2 2.6-4.6 4.2l-2-1.6c1-1.2 1.6-2.8 1.6-4.6 0-1.6-.4-3.2-1-4.8z"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value props -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Why correspondence</span>
+        <h2>A slower, deeper game.</h2>
+        <p class="lede">
+          Over-the-board chess rewards fast calculation. Correspondence rewards something
+          different: preparation, patience, and the quiet satisfaction of a well-analyzed move.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card">
+          <span class="icon-square" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <h3>Your pace, your schedule</h3>
+          <p>Games unfold over days. Move on your lunch break, in the evening, or on a rainy weekend — whenever you can give the board your full attention.</p>
+        </article>
+
+        <article class="card">
+          <span class="icon-square" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+          </span>
+          <h3>Study as you play</h3>
+          <p>Keep books open, run through variations on a board, and consult opening references. Correspondence chess is a classroom and a competition at once.</p>
+        </article>
+
+        <article class="card">
+          <span class="icon-square" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <h3>A friendly community</h3>
+          <p>Our members are new players, returning adults, and lifelong correspondence enthusiasts. Everyone is welcome — beginners especially.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Getting started</span>
+        <h2>From sign-up to your first move in three steps.</h2>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="steps__num">1</span>
+          <h3>Join the club</h3>
+          <p>Fill out a short form with your name, email, and rating (if you have one). Membership is free and takes under a minute.</p>
+        </li>
+        <li>
+          <span class="steps__num">2</span>
+          <h3>Pick a section</h3>
+          <p>Jump into a ladder or an open tournament. We group new players together so your first games are against opponents at your level.</p>
+        </li>
+        <li>
+          <span class="steps__num">3</span>
+          <h3>Play your move</h3>
+          <p>Use the platform that suits you — our web board, email, or a printable score sheet. You typically have two to three days per move.</p>
+        </li>
+      </ol>
+
+      <div class="section__cta">
+        <a class="btn btn--primary" href="/join">Join the club</a>
+        <a class="btn btn--ghost" href="/resources">Read the player guide</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 4rem 0 3rem;
+    background: linear-gradient(180deg, #fff 0%, var(--color-bg-alt) 100%);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero__copy .lede { margin: 0 0 2rem; }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .hero__meta {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 0;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+  .hero__meta strong { color: var(--color-text); }
+
+  .hero__board {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 420px;
+    justify-self: end;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: 100%;
+    height: 100%;
+  }
+  .board__sq.is-light { background: #f0e6d2; }
+  .board__sq.is-dark  { background: #3d6b5a; }
+
+  .hero__knight {
+    position: absolute;
+    right: 12%;
+    bottom: 12%;
+    width: 40%;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));
+    opacity: 0.92;
+  }
+
+  @media (max-width: 820px) {
+    .hero__inner { grid-template-columns: 1fr; }
+    .hero__board { justify-self: center; }
+  }
+
+  .section__head {
+    max-width: 62ch;
+    margin-bottom: 3rem;
+  }
+  .section__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    counter-reset: steps;
+  }
+  .steps li {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+  }
+  .steps__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    margin-bottom: 1rem;
+  }
+  .steps h3 { margin-bottom: 0.5rem; }
+  .steps p { color: var(--color-muted); margin: 0; }
+
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>

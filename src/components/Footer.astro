@@ -1,0 +1,115 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>Correspondence Chess Club</strong>
+      <p>A home for thoughtful games played over days, not minutes.</p>
+    </div>
+
+    <div class="site-footer__cols">
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/join">Join</a></li>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Play</h4>
+        <ul>
+          <li><a href="https://www.iccf.com/" rel="noopener" target="_blank">ICCF</a></li>
+          <li><a href="https://new.uschess.org/" rel="noopener" target="_blank">US Chess</a></li>
+          <li><a href="/resources#rules">Club rules</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="/contact">Get in touch</a></li>
+          <li><a href="mailto:hello@correspondencechessclub.com">hello@correspondencechessclub.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <small>© {year} Correspondence Chess Club. All rights reserved.</small>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    padding: 4rem 0 1.5rem;
+    margin-top: 4rem;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: 1.3fr 2fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .site-footer__brand strong {
+    display: block;
+    color: var(--color-text);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+  .site-footer__brand p {
+    max-width: 32ch;
+    margin: 0;
+  }
+
+  .site-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .site-footer h4 {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    margin: 0 0 0.75rem;
+  }
+
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .site-footer li { margin-bottom: 0.35rem; }
+  .site-footer a { color: var(--color-muted); }
+  .site-footer a:hover { color: var(--color-accent); }
+
+  .site-footer__bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 820px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .site-footer__cols {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+</style>
